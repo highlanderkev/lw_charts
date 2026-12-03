@@ -35,8 +35,30 @@ InteractiveChart(
 
 ## Development
 
+Common development, testing, and example tasks are wrapped in the root [Makefile](Makefile). Run `make` (or `make help`) to list all available targets:
+
 ```sh
-flutter pub get
-flutter analyze
-flutter test
+make get              # Install dependencies for the package and example/
+make ci               # Run format-check, strict analyze, and tests
+make format           # Format all Dart files
+make analyze          # Run flutter analyze --fatal-infos on package and example/
+make test             # Run unit and widget tests
+make coverage         # Run tests with coverage output
+make publish-dry-run  # Validate package for pub.dev without publishing
+```
+
+### Running the Widgetbook Example
+
+```sh
+make example-setup    # One-time: generate macOS and web runner files in example/
+make run-macos        # Launch Widgetbook on macOS desktop
+make run-web          # Launch Widgetbook in Chrome
+```
+
+### Git Hooks
+
+Enable the repository's `pre-push` hook to run formatting, strict analysis, and tests before pushing:
+
+```sh
+git config core.hooksPath .githooks
 ```
