@@ -32,7 +32,11 @@ class AxisRenderer {
     for (final tick in priceTicks) {
       final y = priceScale.priceToCoordinate(tick);
       if (y >= plotRect.top && y <= plotRect.bottom) {
-        canvas.drawLine(Offset(plotRect.left, y), Offset(plotRect.right, y), paint);
+        canvas.drawLine(
+          Offset(plotRect.left, y),
+          Offset(plotRect.right, y),
+          paint,
+        );
       }
     }
 
@@ -99,7 +103,10 @@ class AxisRenderer {
           backgroundColor: theme.crosshairLabelBackgroundColor,
           rect: Rect.fromLTWH(
             axisRect.left + 2,
-            (y - 10).clamp(axisRect.top, math.max(axisRect.top, axisRect.bottom - 20)),
+            (y - 10).clamp(
+              axisRect.top,
+              math.max(axisRect.top, axisRect.bottom - 20),
+            ),
             axisRect.width - 4,
             20,
           ),
@@ -147,7 +154,10 @@ class AxisRenderer {
         tp.paint(
           canvas,
           Offset(
-            (x - tp.width * 0.5).clamp(axisRect.left, axisRect.right - tp.width),
+            (x - tp.width * 0.5).clamp(
+              axisRect.left,
+              axisRect.right - tp.width,
+            ),
             axisRect.top + (axisRect.height - tp.height) * 0.5,
           ),
         );
@@ -163,8 +173,10 @@ class AxisRenderer {
           textDirection: TextDirection.ltr,
         )..layout();
         final badgeWidth = tp.width + 12;
-        final left = (x - badgeWidth * 0.5)
-            .clamp(axisRect.left, math.max(axisRect.left, axisRect.right - badgeWidth));
+        final left = (x - badgeWidth * 0.5).clamp(
+          axisRect.left,
+          math.max(axisRect.left, axisRect.right - badgeWidth),
+        );
         _paintBadge(
           canvas: canvas,
           text: label,

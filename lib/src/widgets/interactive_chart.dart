@@ -73,10 +73,7 @@ class _InteractiveChartState extends State<InteractiveChart> {
     _activeAxisPane = _paneAtY(details.localFocalPoint.dy, paneRects);
   }
 
-  void _handleScaleUpdate(
-    ScaleUpdateDetails details,
-    double plotWidth,
-  ) {
+  void _handleScaleUpdate(ScaleUpdateDetails details, double plotWidth) {
     final focal = details.localFocalPoint;
     final prev = _lastFocalPoint ?? focal;
     final delta = focal - prev;
@@ -201,8 +198,11 @@ class _InteractiveChartState extends State<InteractiveChart> {
                   onExit: (_) => widget.controller.clearCrosshair(),
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onLongPressMoveUpdate: (d) =>
-                        _handleHoverOrTap(d.localPosition, paneRects, plotWidth),
+                    onLongPressMoveUpdate: (d) => _handleHoverOrTap(
+                      d.localPosition,
+                      paneRects,
+                      plotWidth,
+                    ),
                     onDoubleTapDown: (d) {
                       if (d.localPosition.dx > plotWidth) {
                         final pane = _paneAtY(d.localPosition.dy, paneRects);
@@ -237,8 +237,10 @@ class _InteractiveChartState extends State<InteractiveChart> {
                               left: 10,
                               top: 8,
                               child: IgnorePointer(
-                                child:
-                                    widget.legendBuilder!(context, crosshair),
+                                child: widget.legendBuilder!(
+                                  context,
+                                  crosshair,
+                                ),
                               ),
                             ),
                         ],

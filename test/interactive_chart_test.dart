@@ -63,7 +63,10 @@ void main() {
 
       expect(controller.crosshair.value, isNotNull);
       expect(controller.crosshair.value!.barIndex, isNotNull);
-      expect(controller.crosshair.value!.seriesData['candles'], isA<OhlcData>());
+      expect(
+        controller.crosshair.value!.seriesData['candles'],
+        isA<OhlcData>(),
+      );
     });
 
     testWidgets('renders cleanly with empty controller', (tester) async {

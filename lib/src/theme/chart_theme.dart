@@ -27,22 +27,19 @@ class InteractiveChartTheme {
 
   /// Dark theme preset modeled after trading terminals.
   const InteractiveChartTheme.dark()
-      : backgroundColor = const Color(0xFF0F172A),
-        gridColor = const Color(0x1FFFFFFF),
-        borderColor = const Color(0x2EFFFFFF),
-        crosshairColor = const Color(0x8894A3B8),
-        crosshairLabelBackgroundColor = const Color(0xFF334155),
-        crosshairLabelStyle = const TextStyle(
-          color: Color(0xFFF8FAFC),
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
-        ),
-        axisLabelStyle = const TextStyle(
-          color: Color(0x99E2E8F0),
-          fontSize: 11,
-        ),
-        priceAxisWidth = 64.0,
-        timeAxisHeight = 26.0;
+    : backgroundColor = const Color(0xFF0F172A),
+      gridColor = const Color(0x1FFFFFFF),
+      borderColor = const Color(0x2EFFFFFF),
+      crosshairColor = const Color(0x8894A3B8),
+      crosshairLabelBackgroundColor = const Color(0xFF334155),
+      crosshairLabelStyle = const TextStyle(
+        color: Color(0xFFF8FAFC),
+        fontSize: 11,
+        fontWeight: FontWeight.w600,
+      ),
+      axisLabelStyle = const TextStyle(color: Color(0x99E2E8F0), fontSize: 11),
+      priceAxisWidth = 64.0,
+      timeAxisHeight = 26.0;
 
   /// Chart canvas background color.
   final Color backgroundColor;

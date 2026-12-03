@@ -3,10 +3,7 @@ import 'dart:math' as math;
 /// Inclusive integer range of bar indices visible in the viewport.
 class LogicalRange {
   /// Creates a [LogicalRange] from [from] to [to].
-  const LogicalRange({
-    required this.from,
-    required this.to,
-  });
+  const LogicalRange({required this.from, required this.to});
 
   /// First visible bar index.
   final int from;

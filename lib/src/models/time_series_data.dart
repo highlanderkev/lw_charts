@@ -76,8 +76,9 @@ final class NumericChartTime extends ChartTime {
   int compareTo(ChartTime other) {
     return switch (other) {
       NumericChartTime(:final value) => this.value.compareTo(value),
-      DateTimeChartTime(:final dateTime) =>
-        value.compareTo(dateTime.millisecondsSinceEpoch.toDouble()),
+      DateTimeChartTime(:final dateTime) => value.compareTo(
+        dateTime.millisecondsSinceEpoch.toDouble(),
+      ),
     };
   }
 
@@ -112,10 +113,7 @@ class WhitespaceData {
 /// A single scalar value at [time], used by line, area, and baseline series.
 class SingleValueData extends WhitespaceData {
   /// Creates a [SingleValueData] point.
-  const SingleValueData({
-    required super.time,
-    required this.value,
-  });
+  const SingleValueData({required super.time, required this.value});
 
   /// Plotted y-axis value.
   final double value;
@@ -124,11 +122,7 @@ class SingleValueData extends WhitespaceData {
 /// A scalar bar value with an optional per-bar [color] override.
 class HistogramData extends SingleValueData {
   /// Creates a [HistogramData] point.
-  const HistogramData({
-    required super.time,
-    required super.value,
-    this.color,
-  });
+  const HistogramData({required super.time, required super.value, this.color});
 
   /// Optional bar color override.
   final Color? color;

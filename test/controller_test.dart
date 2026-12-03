@@ -7,9 +7,7 @@ void main() {
       final controller = ChartController();
       addTearDown(controller.dispose);
 
-      final handle = controller.addSeries(
-        const CandlestickSeries(id: 'btc'),
-      );
+      final handle = controller.addSeries(const CandlestickSeries(id: 'btc'));
 
       final t1 = ChartTime.dateTime(DateTime.utc(2026, 1, 1));
       final t2 = ChartTime.dateTime(DateTime.utc(2026, 1, 2));

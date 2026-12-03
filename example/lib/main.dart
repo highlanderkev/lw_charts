@@ -80,9 +80,7 @@ class _FinancialChartDemoPageState extends State<FinancialChartDemoPage> {
             (b) => HistogramData(
               time: b.time,
               value: 1000 + rng.nextDouble() * 4000,
-              color: b.isUp
-                  ? const Color(0x8816A34A)
-                  : const Color(0x88DC2626),
+              color: b.isUp ? const Color(0x8816A34A) : const Color(0x88DC2626),
             ),
           )
           .toList(growable: false),

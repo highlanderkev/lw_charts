@@ -182,7 +182,7 @@ class SeriesHandle<T extends WhitespaceData> {
 class ChartController extends ChangeNotifier {
   /// Creates a [ChartController] with an optional initial [TimeScale].
   ChartController({TimeScale? timeScale})
-      : timeScale = timeScale ?? TimeScale();
+    : timeScale = timeScale ?? TimeScale();
 
   /// Shared horizontal time scale across all panes.
   final TimeScale timeScale;
@@ -341,9 +341,7 @@ class ChartController extends ChangeNotifier {
           if (r.min < minP) minP = r.min;
           if (r.max > maxP) maxP = r.max;
         }
-        if (firstVal == null &&
-            range.from >= 0 &&
-            range.from < s.data.length) {
+        if (firstVal == null && range.from >= 0 && range.from < s.data.length) {
           final first = s.data[range.from];
           if (first is OhlcData) {
             firstVal = first.close;

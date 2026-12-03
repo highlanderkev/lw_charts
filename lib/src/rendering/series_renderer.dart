@@ -189,10 +189,9 @@ class SeriesRenderer {
     final path = _buildLinePath(data, timeScale, priceScale, from, to);
     if (path == null) return;
 
-    final baseY = priceScale.priceToCoordinate(def.baseValue).clamp(
-          plotRect.top,
-          plotRect.bottom,
-        );
+    final baseY = priceScale
+        .priceToCoordinate(def.baseValue)
+        .clamp(plotRect.top, plotRect.bottom);
     final firstX = timeScale.indexToCoordinate(from.toDouble());
     final lastX = timeScale.indexToCoordinate(to.toDouble());
     final fillPath = Path.from(path)
@@ -202,7 +201,9 @@ class SeriesRenderer {
 
     // Top half (above baseline)
     canvas.save();
-    canvas.clipRect(Rect.fromLTRB(plotRect.left, plotRect.top, plotRect.right, baseY));
+    canvas.clipRect(
+      Rect.fromLTRB(plotRect.left, plotRect.top, plotRect.right, baseY),
+    );
     canvas.drawPath(fillPath, Paint()..color = def.topFillColor);
     canvas.drawPath(
       path,
@@ -248,12 +249,19 @@ class SeriesRenderer {
       if (item is! SingleValueData) continue;
       final x = timeScale.indexToCoordinate(i.toDouble());
       final y = priceScale.priceToCoordinate(item.value);
-      paint.color = item is HistogramData ? (item.color ?? def.color) : def.color;
+      paint.color = item is HistogramData
+          ? (item.color ?? def.color)
+          : def.color;
 
       final top = math.min(y, baseY);
       final bottom = math.max(y, baseY);
       canvas.drawRect(
-        Rect.fromLTRB(x - halfWidth, top, x + halfWidth, math.max(top + 1, bottom)),
+        Rect.fromLTRB(
+          x - halfWidth,
+          top,
+          x + halfWidth,
+          math.max(top + 1, bottom),
+        ),
         paint,
       );
     }
@@ -288,8 +296,9 @@ class SeriesRenderer {
 
       final isUp = item.isUp;
       final fillColor = isUp ? def.upColor : def.downColor;
-      wickPaint.color =
-          isUp ? (def.wickUpColor ?? fillColor) : (def.wickDownColor ?? fillColor);
+      wickPaint.color = isUp
+          ? (def.wickUpColor ?? fillColor)
+          : (def.wickDownColor ?? fillColor);
       bodyPaint.color = fillColor;
 
       canvas.drawLine(Offset(x, yHigh), Offset(x, yLow), wickPaint);
@@ -423,7 +432,11 @@ class SeriesRenderer {
           canvas.drawCircle(Offset(x, y), r, paint);
         case MarkerShape.square:
           canvas.drawRect(
-            Rect.fromCenter(center: Offset(x, y), width: marker.size, height: marker.size),
+            Rect.fromCenter(
+              center: Offset(x, y),
+              width: marker.size,
+              height: marker.size,
+            ),
             paint,
           );
         case MarkerShape.arrowUp:
