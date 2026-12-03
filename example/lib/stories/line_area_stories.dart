@@ -1,4 +1,3 @@
-import 'package:flutter/widgets.dart';
 import 'package:interactive_charts/interactive_charts.dart';
 import 'package:widgetbook/widgetbook.dart';
 
