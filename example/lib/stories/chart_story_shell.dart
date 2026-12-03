@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:interactive_charts/interactive_charts.dart';
 
 /// Callback that configures series and data on a [ChartController].
@@ -71,10 +71,11 @@ class _ChartStoryShellState extends State<ChartStoryShell> {
   @override
   Widget build(BuildContext context) {
     final chartTheme = InteractiveChartTheme.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDark = chartTheme.backgroundColor.computeLuminance() < 0.5;
     final foreground = isDark
         ? const Color(0xFFF8FAFC)
         : const Color(0xFF0F172A);
+    final buttonBg = isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0);
 
     return ColoredBox(
       color: chartTheme.backgroundColor,
@@ -93,9 +94,26 @@ class _ChartStoryShellState extends State<ChartStoryShell> {
                   ),
                 ),
                 const Spacer(),
-                TextButton(
-                  onPressed: _controller.fitContent,
-                  child: const Text('Fit Content'),
+                GestureDetector(
+                  onTap: _controller.fitContent,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: buttonBg,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      'Fit Content',
+                      style: TextStyle(
+                        color: foreground,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),
