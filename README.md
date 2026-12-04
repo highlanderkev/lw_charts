@@ -62,3 +62,15 @@ Enable the repository's `pre-push` hook to run formatting, strict analysis, and 
 ```sh
 git config core.hooksPath .githooks
 ```
+
+### Releasing to pub.dev
+
+Publishing is automated via [publish.yml](.github/workflows/publish.yml) using GitHub Actions OIDC, gated by a `pub.dev` GitHub Environment for manual approval, and followed by automatic GitHub Release creation:
+
+1. **One-time setup:**
+   - Publish the initial version once manually (`flutter pub publish`) if the package is not yet registered on `pub.dev`.
+   - On `pub.dev` (**Admin → Automated publishing**), enable GitHub Actions for `highlanderkev/interactive-charts` with tag pattern `v{{version}}` and environment `pub.dev`.
+   - In GitHub (**Settings → Environments**), create an environment named `pub.dev` and add yourself as a required reviewer.
+2. **Release a new version:**
+   - Update `version` in `pubspec.yaml` and add release notes to `CHANGELOG.md`.
+   - Tag and push (`git tag v0.1.0 && git push origin v0.1.0`), then approve the `publish` job in GitHub Actions.
