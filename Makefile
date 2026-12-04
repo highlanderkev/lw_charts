@@ -1,4 +1,4 @@
-.PHONY: help get format format-check analyze test coverage ci publish-dry-run example-setup run-macos run-web build-macos build-web clean
+.PHONY: help get format format-check analyze test coverage ci publish-dry-run publish example-setup run-macos run-web build-macos build-web clean
 
 .DEFAULT_GOAL := help
 
@@ -29,6 +29,9 @@ ci: format-check analyze test ## Run all CI checks locally
 
 publish-dry-run: ## Validate package for pub.dev without publishing
 	flutter pub publish --dry-run
+
+publish: ## Publish package to pub.dev
+	flutter pub publish
 
 example-setup: ## Generate macOS and web runner files in example/
 	cd example && flutter create . --platforms=macos,web
