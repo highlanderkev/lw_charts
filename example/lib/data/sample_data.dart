@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:interactive_charts/interactive_charts.dart';
+import 'package:lw_charts/lw_charts.dart';
 
 /// Deterministic sample data generators for Widgetbook chart stories.
 abstract final class SampleChartData {

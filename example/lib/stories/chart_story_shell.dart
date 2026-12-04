@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:interactive_charts/interactive_charts.dart';
+import 'package:lw_charts/lw_charts.dart';
 
 /// Callback that configures series and data on a [ChartController].
 typedef ChartControllerSetup = void Function(ChartController controller);

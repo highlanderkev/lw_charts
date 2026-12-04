@@ -1,4 +1,4 @@
-name: interactive_charts
+name: lw_charts
 description: "A Flutter charting library that balances high performance with rich, interactive features for technical analysis and data visualization."
 version: 0.1.0
 repository: https://github.com/highlanderkev/interactive-charts

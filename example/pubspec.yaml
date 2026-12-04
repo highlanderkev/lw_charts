@@ -1,5 +1,5 @@
 name: interactive_charts_example
-description: "Example app demonstrating the interactive_charts package."
+description: "Example app demonstrating the lw_charts package."
 publish_to: none
 version: 0.1.0
 
@@ -10,7 +10,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  interactive_charts:
+  lw_charts:
     path: ../
   widgetbook: ^3.25.0
 

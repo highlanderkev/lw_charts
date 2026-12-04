@@ -1,4 +1,4 @@
-# interactive_charts
+# lw_charts
 
 A high-performance, zero-Material-dependency Flutter financial and time-series charting library inspired by [TradingView Lightweight Charts](https://github.com/tradingview/lightweight-charts).
 
@@ -13,7 +13,7 @@ A high-performance, zero-Material-dependency Flutter financial and time-series c
 ## Usage
 
 ```dart
-import 'package:interactive_charts/interactive_charts.dart';
+import 'package:lw_charts/lw_charts.dart';
 
 final controller = ChartController();
 final candles = controller.addSeries(const CandlestickSeries(id: 'price'));

@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:interactive_charts/interactive_charts.dart';
+import 'package:lw_charts/lw_charts.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 import '../data/sample_data.dart';
