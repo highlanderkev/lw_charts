@@ -1,4 +1,4 @@
-# interactive_charts_example
+# lw_charts_example
 
 A new Flutter project.
 

@@ -1,6 +1,6 @@
 {
-    "name": "interactive_charts_example",
-    "short_name": "interactive_charts_example",
+    "name": "lw_charts_example",
+    "short_name": "lw_charts_example",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

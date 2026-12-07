@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:interactive_charts_example/main.dart';
+import 'package:lw_charts_example/main.dart';
 
 void main() {
   testWidgets('Widgetbook app renders smoke test', (WidgetTester tester) async {
