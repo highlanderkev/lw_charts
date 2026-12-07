@@ -1,6 +1,10 @@
 # lw_charts
 
+[![Live Widgetbook Demo](https://img.shields.io/badge/demo-Widgetbook_Live-2563EB?style=for-the-badge)](https://highlanderkev.github.io/lw_charts/)
+
 A high-performance, zero-Material-dependency Flutter financial and time-series charting library inspired by [TradingView Lightweight Charts](https://github.com/tradingview/lightweight-charts).
+
+> Explore all series types (`CandlestickSeries`, `BarSeries`, `LineSeries`, `AreaSeries`, `BaselineSeries`, `HistogramSeries`) and multi-pane layouts in the **[Live Widgetbook Demo](https://highlanderkev.github.io/lw_charts/)**.
 
 ## Features
 
